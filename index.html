@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi primer proyecto</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      background-color: #4f46e5;
+      transition: background-color 0.3s ease;
+      font-family: Arial, sans-serif;
+    }
+
+    h1 {
+      color: white;
+      font-size: 2rem;
+      text-align: center;
+      padding: 0 16px;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      background-color: white;
+      color: #4f46e5;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    #contador {
+      color: white;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Hola, estoy aprendiendo a programar</h1>
+  <button onclick="cambiarColor()">Cambiar color</button>
+  <p id="contador">Clics: 0</p>
+
+  <script>
+    const colores = ["#4f46e5", "#ef4444", "#10b981", "#f59e0b", "#ec4899", "#0ea5e9"];
+    let clics = 0;
+
+    function cambiarColor() {
+      const colorAleatorio = colores[Math.floor(Math.random() * colores.length)];
+      document.body.style.backgroundColor = colorAleatorio;
+
+      clics++;
+      document.getElementById("contador").textContent = "Clics: " + clics;
+    }
+  </script>
+</body>
+</html>
